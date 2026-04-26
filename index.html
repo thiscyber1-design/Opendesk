@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>OpenDesk — School-Family Communication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f172a;--ink2:#334155;--ink3:#64748b;--ink4:#94a3b8;
+  --bg:#f8fafc;--bg2:#f1f5f9;--bg3:#e2e8f0;
+  --white:#fff;--border:#e2e8f0;--border2:#cbd5e1;
+  --blue:#2563eb;--blue2:#1d4ed8;--blue-l:#eff6ff;--blue-b:#bfdbfe;
+  --cyan:#0891b2;--cyan-l:#ecfeff;
+  --green:#059669;--green-l:#ecfdf5;--green-b:#a7f3d0;
+  --red:#dc2626;--red-l:#fef2f2;--red-b:#fecaca;
+  --amber:#d97706;--amber-l:#fffbeb;--amber-b:#fde68a;
+  --purple:#7c3aed;--purple-l:#f5f3ff;
+  --r:10px;--r2:14px;--r3:20px;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.06);
+  --shadow2:0 8px 30px rgba(0,0,0,.1),0 2px 8px rgba(0,0,0,.05);
+}
+html,body{height:100%;font-family:'Inter',sans-serif;font-size:14px;color:var(--ink);background:var(--bg);overflow:hidden}
+button,input,select,textarea{font-family:inherit}
+a{color:var(--blue);text-decoration:none}
+/* ── PAGES ── */
+.page{display:none;height:100vh;overflow:hidden}
+.page.active{display:flex;flex-direction:column}
+
+/* ─────────────────────────── LANDING ─────────────────────────── */
+#landing{background:#fff;overflow-y:auto;display:none;flex-direction:column}
+#landing.active{display:flex}
+.ln-nav{display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:64px;border-bottom:1px solid var(--border);position:sticky;top:0;background:#fff;z-index:50}
+.logo{display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#0891b2);display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:18px;height:18px;fill:#fff}
+.logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink)}
+.ln-nav-links{display:flex;gap:1.5rem}
+.ln-nav-links a{font-size:.875rem;font-weight:500;color:var(--ink3);transition:.2s}
+.ln-nav-links a:hover{color:var(--blue)}
+.ln-actions{display:flex;gap:.5rem}
+.ln-hero{text-align:center;padding:6rem 5% 4rem;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(37,99,235,.07),transparent)}
+.ln-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.04em;line-height:1.05;color:var(--ink);margin-bottom:1.2rem}
+.ln-hero h1 em{font-style:normal;background:linear-gradient(135deg,#2563eb,#0891b2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ln-hero p{font-size:1.15rem;color:var(--ink3);max-width:520px;margin:0 auto 2.5rem;line-height:1.7}
+.hero-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.btn-hero-p{padding:13px 28px;border-radius:12px;background:var(--blue);color:#fff;border:none;font-weight:600;font-size:1rem;cursor:pointer;transition:.2s;box-shadow:0 4px 20px rgba(37,99,235,.3)}
+.btn-hero-p:hover{background:var(--blue2);transform:translateY(-1px);box-shadow:0 6px 24px rgba(37,99,235,.4)}
+.btn-hero-g{padding:13px 24px;border-radius:12px;background:#fff;color:var(--ink2);border:1.5px solid var(--border2);font-weight:500;font-size:1rem;cursor:pointer;transition:.2s}
+.btn-hero-g:hover{border-color:var(--blue);color:var(--blue)}
+.ln-stats{display:grid;grid-template-columns:repeat(4,1fr);background:#0f172a;padding:3rem 5%}
+.ln-stat{text-align:center;border-right:1px solid rgba(255,255,255,.08);padding:0 1rem}
+.ln-stat:last-child{border:none}
+.ln-stat .num{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:2.5rem;color:#fff;letter-spacing:-.04em}
+.ln-stat .num span{color:#22d3ee;font-size:1.5rem}
+.ln-stat .lbl{font-size:.82rem;color:rgba(255,255,255,.45);margin-top:4px}
+.ln-feats{padding:5rem 5%;max-width:1100px;margin:0 auto}
+.ln-feats h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:2.2rem;letter-spacing:-.03em;text-align:center;margin-bottom:.75rem}
+.ln-feats>p{text-align:center;color:var(--ink3);margin-bottom:3rem}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.feat-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:1.75rem}
+.feat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.feat-icon svg{width:22px;height:22px}
+.feat-card h3{font-weight:700;font-size:.95rem;margin-bottom:.4rem}
+.feat-card p{font-size:.85rem;color:var(--ink3);line-height:1.6}
+.ln-cta{background:linear-gradient(135deg,#0f172a,#1e3a8a);padding:5rem 5%;text-align:center}
+.ln-cta h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:2.2rem;color:#fff;margin-bottom:1rem}
+.ln-cta p{color:rgba(255,255,255,.6);margin-bottom:2rem;font-size:1rem}
+.ln-footer{background:#0f172a;padding:3rem 5% 2rem;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem}
+.ln-footer-brand p{font-size:.83rem;color:rgba(255,255,255,.4);margin-top:.75rem;line-height:1.6}
+.ln-footer-col h4{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.3);margin-bottom:.75rem}
+.ln-footer-col a{display:block;font-size:.83rem;color:rgba(255,255,255,.45);margin-bottom:.4rem}
+.ln-footer-col a:hover{color:#fff}
+.ln-footer-bottom{background:#0f172a;border-top:1px solid rgba(255,255,255,.07);padding:1.2rem 5%;display:flex;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.3)}
+
+/* ─────────────────────────── AUTH ─────────────────────────── */
+#auth{background:#f8fafc;display:none;align-items:center;justify-content:center;overflow-y:auto}
+#auth.active{display:flex}
+.auth-box{background:#fff;border:1px solid var(--border);border-radius:var(--r3);padding:2.5rem;width:100%;max-width:420px;box-shadow:var(--shadow2)}
+.auth-logo{display:flex;align-items:center;gap:8px;margin-bottom:1.75rem}
+.auth-box h1{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-.03em;margin-bottom:.3rem}
+.auth-box>p{font-size:.875rem;color:var(--ink3);margin-bottom:1.5rem}
+.tab-row{display:flex;background:var(--bg2);border-radius:10px;padding:3px;margin-bottom:1.5rem}
+.tab-btn{flex:1;padding:8px;border:none;background:transparent;border-radius:8px;font-size:.825rem;font-weight:500;color:var(--ink3);cursor:pointer;transition:.15s}
+.tab-btn.active{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.form-field{margin-bottom:1rem}
+.form-label{display:block;font-size:.78rem;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.form-input{width:100%;padding:10px 12px;border-radius:9px;border:1.5px solid var(--border);font-size:.875rem;color:var(--ink);outline:none;transition:border .15s;background:#fff}
+.form-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.form-input.error{border-color:var(--red)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem}
+.role-opt{padding:12px;border:1.5px solid var(--border);border-radius:10px;cursor:pointer;text-align:center;transition:.15s}
+.role-opt:hover{border-color:var(--blue-b)}
+.role-opt.sel{border-color:var(--blue);background:var(--blue-l)}
+.role-opt .role-icon{font-size:1.4rem;display:block;margin-bottom:3px}
+.role-opt .role-lbl{font-size:.78rem;font-weight:600;color:var(--ink2)}
+.role-opt.sel .role-lbl{color:var(--blue)}
+.btn-full{width:100%;padding:12px;border-radius:10px;border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.925rem;cursor:pointer;transition:.2s;margin-top:.5rem}
+.btn-full:hover{background:var(--blue2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,99,235,.35)}
+.btn-full:disabled{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.auth-err{background:var(--red-l);border:1px solid var(--red-b);border-radius:8px;padding:10px 12px;font-size:.82rem;color:var(--red);margin-bottom:1rem;display:none}
+.auth-link{text-align:center;font-size:.8rem;color:var(--ink3);margin-top:1rem}
+.auth-link a{color:var(--blue);font-weight:600;cursor:pointer}
+
+/* ─────────────────────────── APP SHELL ─────────────────────────── */
+#app{flex-direction:row;display:none}
+#app.active{display:flex}
+/* Sidebar */
+.sidebar{width:232px;background:#0f172a;display:flex;flex-direction:column;flex-shrink:0;height:100vh;overflow-y:auto}
+.sb-head{padding:14px 14px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-logo{display:flex;align-items:center;gap:8px}
+.sb-logo-mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#2563eb,#0891b2);display:flex;align-items:center;justify-content:center}
+.sb-logo-mark svg{width:15px;height:15px;fill:#fff}
+.sb-logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1rem;color:#fff}
+.sb-school{display:flex;align-items:center;gap:6px;margin-top:8px;padding:5px 8px;background:rgba(255,255,255,.05);border-radius:7px;cursor:pointer}
+.sb-school span{font-size:.72rem;color:rgba(255,255,255,.5);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-body{flex:1;padding:10px}
+.sb-section{margin-bottom:1.2rem}
+.sb-sec-lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.25);padding:0 10px;margin-bottom:3px}
+.sb-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:.15s;color:rgba(255,255,255,.5);font-size:.835rem;font-weight:500;position:relative}
+.sb-item:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.8)}
+.sb-item.active{background:rgba(37,99,235,.25);color:#93c5fd}
+.sb-item svg{width:16px;height:16px;flex-shrink:0;opacity:.7}
+.sb-item.active svg{opacity:1}
+.sb-badge{margin-left:auto;background:var(--red);color:#fff;border-radius:100px;padding:1px 7px;font-size:.65rem;font-weight:700}
+.sb-badge.blue{background:var(--blue)}
+.sb-badge.amber{background:var(--amber)}
+.sb-foot{padding:10px;border-top:1px solid rgba(255,255,255,.06)}
+.sb-user{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,.05);cursor:pointer;transition:.15s}
+.sb-user:hover{background:rgba(255,255,255,.09)}
+.sb-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.72rem;color:#fff;flex-shrink:0}
+.sb-user-info .name{font-size:.8rem;font-weight:600;color:#fff}
+.sb-user-info .role{font-size:.68rem;color:rgba(255,255,255,.4)}
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+/* Top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:52px;background:#fff;border-bottom:1px solid var(--border);flex-shrink:0}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.topbar-title{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1rem;color:var(--ink)}
+.topbar-sub{font-size:.775rem;color:var(--ink3)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.icon-btn{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--border);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;position:relative;color:var(--ink3)}
+.icon-btn:hover{border-color:var(--blue);background:var(--blue-l);color:var(--blue)}
+.icon-btn svg{width:16px;height:16px}
+.notif-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--red);border:2px solid #fff}
+/* Panels */
+.panels{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.panel{display:none;flex:1;overflow:hidden;flex-direction:column}
+.panel.active{display:flex}
+.panel-body{flex:1;overflow-y:auto;padding:20px}
+
+/* ─────────────────────────── BUTTONS ─────────────────────────── */
+.btn{padding:8px 16px;border-radius:8px;border:none;font-weight:600;font-size:.8rem;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue2)}
+.btn-ghost{background:transparent;border:1.5px solid var(--border2);color:var(--ink2)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn-danger{background:var(--red);color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.btn-sm{padding:6px 12px;font-size:.75rem}
+.btn svg{width:14px;height:14px}
+
+/* ─────────────────────────── CARDS / METRICS ─────────────────────────── */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:16px;box-shadow:var(--shadow)}
+.card-title{font-weight:700;font-size:.875rem;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.metric{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:16px;box-shadow:var(--shadow)}
+.metric-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.metric-icon svg{width:18px;height:18px}
+.metric-lbl{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.metric-val{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.9rem;letter-spacing:-.04em;color:var(--ink);margin:.2rem 0}
+.metric-sub{font-size:.72rem;color:var(--ink3)}
+.metric-sub.up{color:var(--green)}
+.metric-sub.down{color:var(--red)}
+
+/* ─────────────────────────── DASHBOARD ─────────────────────────── */
+.dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.activity-item{display:flex;gap:10px;padding:10px 8px;border-radius:9px;cursor:pointer;transition:.12s;border-bottom:1px solid var(--border)}
+.activity-item:last-child{border-bottom:none}
+.activity-item:hover{background:var(--bg2)}
+.av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;color:#fff;flex-shrink:0}
+.activity-body{flex:1;min-width:0}
+.activity-name{font-weight:600;font-size:.835rem;color:var(--ink)}
+.activity-preview{font-size:.775rem;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.activity-time{font-size:.68rem;color:var(--ink4)}
+.lang-tag{font-size:.66rem;padding:1px 6px;border-radius:4px;background:var(--cyan-l);color:var(--cyan);font-weight:500}
+.unread-dot{width:7px;height:7px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:5px}
+
+/* ─────────────────────────── MESSAGES ─────────────────────────── */
+.msg-layout{display:grid;grid-template-columns:280px 1fr;flex:1;overflow:hidden;height:100%}
+.convo-list{border-right:1px solid var(--border);background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.convo-search{padding:12px;border-bottom:1px solid var(--border)}
+.convo-search input{width:100%;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.82rem;outline:none;transition:border .15s;background:var(--bg2)}
+.convo-search input:focus{border-color:var(--blue);background:#fff}
+.new-msg-btn{width:100%;margin-top:8px;padding:8px;border-radius:8px;background:var(--blue);border:none;color:#fff;font-weight:600;font-size:.8rem;cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;gap:5px}
+.new-msg-btn:hover{background:var(--blue2)}
+.new-msg-btn svg{width:14px;height:14px}
+.convo-scroll{flex:1;overflow-y:auto}
+.convo-item{display:flex;gap:9px;padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:.12s}
+.convo-item:hover{background:var(--bg2)}
+.convo-item.active{background:var(--blue-l);border-left:3px solid var(--blue)}
+.convo-body{flex:1;min-width:0}
+.convo-name{font-weight:600;font-size:.82rem;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.convo-time{font-size:.68rem;color:var(--ink4);font-weight:400}
+.convo-preview{font-size:.76rem;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.convo-meta{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.ctag{font-size:.64rem;padding:2px 6px;border-radius:4px;font-weight:500}
+.unread-badge{width:18px;height:18px;border-radius:50%;background:var(--blue);color:#fff;font-size:.65rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+/* Chat */
+.chat-area{display:flex;flex-direction:column;background:var(--bg2);overflow:hidden}
+.chat-head{background:#fff;border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.chat-head-info{display:flex;align-items:center;gap:10px}
+.chat-head-details h3{font-weight:700;font-size:.9rem;color:var(--ink)}
+.chat-head-details p{font-size:.73rem;color:var(--ink3)}
+.chat-head-actions{display:flex;gap:6px}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.date-divider{text-align:center}
+.date-divider span{background:var(--bg3);color:var(--ink3);font-size:.68rem;padding:3px 10px;border-radius:100px}
+.bubble-wrap{display:flex;align-items:flex-end;gap:6px}
+.bubble-wrap.out{flex-direction:row-reverse}
+.bav{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.6rem;color:#fff;flex-shrink:0}
+.bubble{max-width:68%;padding:9px 13px;border-radius:14px;font-size:.845rem;line-height:1.5;word-break:break-word}
+.bubble.in{background:#fff;color:var(--ink);border-bottom-left-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.bubble.out{background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bubble-meta{font-size:.65rem;color:var(--ink4);margin-top:2px}
+.bubble-meta.right{text-align:right}
+.trans-bubble{background:var(--cyan-l);border:1px solid rgba(8,145,178,.2);border-radius:9px;padding:7px 11px;margin-top:3px;font-size:.775rem;color:#0e7490;line-height:1.5}
+.trans-lbl{font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--cyan);margin-bottom:2px}
+.att-chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border-radius:8px;padding:5px 9px;margin-top:4px;font-size:.78rem;cursor:pointer}
+.att-chip.in{background:var(--bg2);color:var(--blue)}
+.att-chip svg{width:13px;height:13px}
+/* Chat input */
+.chat-input-wrap{background:#fff;border-top:1px solid var(--border);padding:12px 14px;flex-shrink:0}
+.chat-tools{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tool-chip{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--border);font-size:.73rem;color:var(--ink3);cursor:pointer;transition:.12s}
+.tool-chip:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-l)}
+.tool-chip svg{width:12px;height:12px}
+.lang-indicator{display:flex;align-items:center;gap:5px;font-size:.73rem;padding:4px 10px;border-radius:6px;background:var(--cyan-l);border:1px solid rgba(8,145,178,.25);color:#0e7490;cursor:pointer}
+.lang-indicator svg{width:12px;height:12px}
+.input-row{display:flex;gap:8px;align-items:flex-end}
+.chat-ta{flex:1;padding:9px 12px;border-radius:9px;border:1.5px solid var(--border);font-size:.845rem;color:var(--ink);resize:none;outline:none;min-height:40px;max-height:120px;transition:border .15s;font-family:inherit;background:var(--bg2)}
+.chat-ta:focus{border-color:var(--blue);background:#fff}
+.send-btn{width:40px;height:40px;border-radius:9px;background:var(--blue);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+.send-btn:hover{background:var(--blue2);transform:scale(1.05)}
+.send-btn svg{width:16px;height:16px;fill:#fff}
+/* Empty state */
+.chat-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;color:var(--ink4);text-align:center;padding:2rem}
+.chat-empty svg{width:56px;height:56px;margin-bottom:1rem;opacity:.35}
+.chat-empty p{font-size:.875rem}
+
+/* ─────────────────────────── STUDENTS ─────────────────────────── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
+.search-input{padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.82rem;outline:none;width:220px;transition:border .15s;background:#fff}
+.search-input:focus{border-color:var(--blue)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r2);overflow:hidden;border:1px solid var(--border);box-shadow:var(--shadow)}
+thead th{padding:10px 14px;text-align:left;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);background:var(--bg2);border-bottom:1px solid var(--border)}
+tbody td{padding:12px 14px;font-size:.83rem;color:var(--ink2);border-bottom:1px solid var(--border)}
+tbody tr:last-child td{border:none}
+tbody tr:hover td{background:var(--bg2)}
+.stud-name{font-weight:600;color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:100px;font-size:.7rem;font-weight:600}
+.pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+.pill.g{background:var(--green-l);color:var(--green)}
+.pill.a{background:var(--amber-l);color:var(--amber)}
+.pill.r{background:var(--red-l);color:var(--red)}
+.pill.b{background:var(--blue-l);color:var(--blue)}
+.action-link{color:var(--blue);font-weight:500;cursor:pointer;font-size:.79rem}
+.action-link:hover{text-decoration:underline}
+/* Add student modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:var(--r3);padding:28px;width:100%;max-width:460px;box-shadow:var(--shadow2);animation:slideUp .2s both}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem}
+.modal-head h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.1rem}
+.modal-close{width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--ink3)}
+.modal-close:hover{background:var(--bg2)}
+
+/* ─────────────────────────── ANNOUNCEMENTS ─────────────────────────── */
+.ann-compose{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.ann-compose h3{font-weight:700;font-size:.875rem;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.compose-field{margin-bottom:10px}
+.compose-label{font-size:.75rem;font-weight:600;color:var(--ink2);margin-bottom:4px;display:block}
+.compose-input{width:100%;padding:9px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.845rem;color:var(--ink);outline:none;transition:border .15s;font-family:inherit;background:#fff}
+.compose-input:focus{border-color:var(--blue)}
+.compose-ta{width:100%;padding:9px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.845rem;color:var(--ink);outline:none;resize:vertical;min-height:75px;transition:border .15s;font-family:inherit;background:#fff}
+.compose-ta:focus{border-color:var(--blue)}
+.compose-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.toggle-label{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--ink2);cursor:pointer}
+.toggle-label input{accent-color:var(--blue);width:14px;height:14px}
+.ann-card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.ann-title{font-weight:700;font-size:.875rem;margin-bottom:6px}
+.ann-body{font-size:.83rem;color:var(--ink3);margin-bottom:10px;line-height:1.55}
+.ann-stats{display:flex;gap:16px;font-size:.75rem;color:var(--ink3)}
+.ann-stats strong{color:var(--ink);font-weight:600}
+.ann-badges{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}
+.ann-badge{font-size:.68rem;font-weight:600;padding:2px 8px;border-radius:4px}
+
+/* ─────────────────────────── ATTENDANCE ─────────────────────────── */
+.att-controls{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.att-controls input[type=date]{padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.83rem;outline:none;font-family:inherit}
+.att-alert{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;margin-bottom:10px;font-size:.82rem;line-height:1.5}
+.att-alert svg{width:16px;height:16px;flex-shrink:0;margin-top:1px}
+.att-alert.warn{background:var(--amber-l);border:1px solid var(--amber-b);color:#78350f}
+.att-alert.danger{background:var(--red-l);border:1px solid var(--red-b);color:#7f1d1d}
+.att-status-btns{display:flex;gap:4px}
+.att-btn{padding:4px 10px;border-radius:6px;border:1.5px solid var(--border);background:#fff;font-size:.72rem;font-weight:600;cursor:pointer;transition:.12s;color:var(--ink3)}
+.att-btn:hover{border-color:var(--blue-b)}
+.att-btn.present{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.att-btn.absent{border-color:var(--red);background:var(--red-l);color:var(--red)}
+.att-btn.late{border-color:var(--amber);background:var(--amber-l);color:var(--amber)}
+.att-stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+.att-stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:14px;box-shadow:var(--shadow)}
+.att-stat-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.att-pct{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.8rem;letter-spacing:-.04em}
+.att-bar{height:6px;background:var(--bg3);border-radius:100px;overflow:hidden}
+.att-bar-fill{height:100%;border-radius:100px;transition:width .4s}
+
+/* ─────────────────────────── PROFILE ─────────────────────────── */
+.profile-grid{display:grid;grid-template-columns:280px 1fr;gap:16px}
+.profile-av-card{background:#fff;border:1px solid var(--border);border-radius:var(--r2);padding:24px;text-align:center;box-shadow:var(--shadow)}
+.profile-av-big{width:80px;height:80px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.5rem;color:#fff}
+.profile-av-card h2{font-weight:700;font-size:1.05rem;margin-bottom:3px}
+.profile-av-card .role-lbl-p{font-size:.78rem;color:var(--blue);font-weight:600;background:var(--blue-l);padding:3px 10px;border-radius:100px;display:inline-block;margin-bottom:.75rem}
+.profile-av-card .since{font-size:.75rem;color:var(--ink3)}
+
+/* ─────────────────────────── TOAST ─────────────────────────── */
+#toast{position:fixed;bottom:20px;right:20px;z-index:999;background:#0f172a;color:#fff;padding:11px 18px;border-radius:10px;font-size:.83rem;font-weight:500;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);transform:translateY(70px);opacity:0;transition:.3s cubic-bezier(.4,0,.2,1);max-width:340px}
+#toast.show{transform:translateY(0);opacity:1}
+.toast-ico{width:18px;height:18px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toast-ico svg{width:10px;height:10px;fill:#fff}
+#toast.err .toast-ico{background:var(--red)}
+
+/* ─────────────────────────── EMPTY / LOADING ─────────────────────────── */
+.empty{text-align:center;padding:3rem;color:var(--ink4)}
+.empty svg{width:48px;height:48px;margin-bottom:.75rem;opacity:.3}
+.empty p{font-size:.875rem}
+.loading{display:flex;align-items:center;justify-content:center;padding:3rem}
+.spinner{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Notifications dropdown */
+.notif-dropdown{position:absolute;top:44px;right:0;width:320px;background:#fff;border:1px solid var(--border);border-radius:var(--r2);box-shadow:var(--shadow2);z-index:100;max-height:380px;overflow-y:auto;display:none}
+.notif-dropdown.open{display:block}
+.notif-head{padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.notif-head h4{font-weight:700;font-size:.85rem}
+.notif-item{padding:10px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:.12s}
+.notif-item:hover{background:var(--bg2)}
+.notif-item.unread{background:var(--blue-l)}
+.notif-item h5{font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:2px}
+.notif-item p{font-size:.74rem;color:var(--ink3)}
+.notif-time{font-size:.68rem;color:var(--ink4);margin-top:2px}
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{width:200px}
+  .metrics-grid{grid-template-columns:1fr 1fr}
+  .msg-layout{grid-template-columns:1fr}
+  .convo-list{display:none}
+  .msg-layout.show-list .convo-list{display:flex}
+  .msg-layout.show-list .chat-area{display:none}
+  .dash-grid{grid-template-columns:1fr}
+  .feat-grid{grid-template-columns:1fr}
+  .ln-stats{grid-template-columns:1fr 1fr}
+  .ln-footer{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast">
+  <div class="toast-ico"><svg viewBox="0 0 10 8"><path d="M1 4l2.5 2.5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></div>
+  <span id="toastMsg">Done</span>
+</div>
+
+<!-- ═══════════════════════ LANDING ═══════════════════════ -->
+<div class="page" id="landing">
+  <nav class="ln-nav">
+    <div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div><span class="logo-text">OpenDesk</span></div>
+    <div class="ln-nav-links"><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#">Schools</a><a href="#">About</a></div>
+    <div class="ln-actions"><button class="btn btn-ghost btn-sm" onclick="showAuth('login')">Sign In</button><button class="btn btn-primary btn-sm" onclick="showAuth('register')">Get Started Free</button></div>
+  </nav>
+  <div class="ln-hero">
+    <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:100px;background:#eff6ff;border:1px solid #bfdbfe;font-size:.75rem;font-weight:600;color:#1d4ed8;margin-bottom:1.5rem;">
+      <span style="width:6px;height:6px;border-radius:50%;background:#22c55e;"></span> Live in 2,400+ schools · 38 states
+    </div>
+    <h1>Every Family.<br><em>Every Language.</em><br>Every Student.</h1>
+    <p>OpenDesk connects teachers and families through real-time multilingual messaging — driving better attendance, stronger engagement, and measurable student outcomes.</p>
+    <div class="hero-btns">
+      <button class="btn-hero-p" onclick="showAuth('register')">Get started free →</button>
+      <button class="btn-hero-g" onclick="showAuth('login')">Sign in to your school</button>
+    </div>
+  </div>
+  <div class="ln-stats">
+    <div class="ln-stat"><div class="num">2.4<span>M+</span></div><div class="lbl">Families connected</div></div>
+    <div class="ln-stat"><div class="num">150<span>+</span></div><div class="lbl">Languages supported</div></div>
+    <div class="ln-stat"><div class="num">24<span>%</span></div><div class="lbl">Avg. absence reduction</div></div>
+    <div class="ln-stat"><div class="num">1<span>B+</span></div><div class="lbl">Messages exchanged</div></div>
+  </div>
+  <div class="ln-feats" id="features">
+    <h2>Everything schools need to connect with every family</h2>
+    <p>Break down language, technology, and time barriers between schools and families.</p>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon" style="background:#eff6ff"><svg fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>Two-Way Messaging</h3><p>Real-time chat between teachers and families via SMS, app, or web — no download required.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#ecfeff"><svg fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><path d="M2 12h20"/></svg></div><h3>150+ Language Translation</h3><p>AI-powered real-time translation. Messages auto-translate both ways — no bilingual staff needed.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#ecfdf5"><svg fill="none" stroke="#059669" stroke-width="2" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><h3>Announcements</h3><p>Send mass messages to all families, a grade, or one classroom — auto-translated into each family's language.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fff7ed"><svg fill="none" stroke="#d97706" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Attendance Tracking</h3><p>Take attendance digitally. Auto-notify families when a student is absent with a single click.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#f5f3ff"><svg fill="none" stroke="#7c3aed" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><h3>Engagement Analytics</h3><p>Track message response rates and family engagement. Identify families who need more outreach.</p></div>
+      <div class="feat-card"><div class="feat-icon" style="background:#fef2f2"><svg fill="none" stroke="#dc2626" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>FERPA Compliant</h3><p>Enterprise-grade security. FERPA, COPPA compliant. End-to-end encrypted communications.</p></div>
+    </div>
+  </div>
+  <div class="ln-cta">
+    <h2>Ready to connect every family?</h2>
+    <p>Join 2,400+ schools already using OpenDesk to build stronger school-family partnerships.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn-hero-p" onclick="showAuth('register')">Create free account →</button>
+      <button style="padding:13px 24px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:rgba(255,255,255,.8);font-weight:500;font-size:1rem;cursor:pointer" onclick="showAuth('login')">Sign in</button>
+    </div>
+  </div>
+  <div class="ln-footer">
+    <div class="ln-footer-brand">
+      <div class="logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div><span class="logo-text" style="color:#fff">OpenDesk</span></div>
+      <p>Connecting schools and families through meaningful communication — in any language, on any device.</p>
+    </div>
+    <div class="ln-footer-col"><h4>Platform</h4><a href="#">Messaging</a><a href="#">Translation</a><a href="#">Attendance</a><a href="#">Analytics</a></div>
+    <div class="ln-footer-col"><h4>Company</h4><a href="#">About Us</a><a href="#">Research</a><a href="#">Careers</a><a href="#">Blog</a></div>
+    <div class="ln-footer-col"><h4>Support</h4><a href="#">Help Center</a><a href="#">Privacy Policy</a><a href="#">Accessibility</a><a href="#">Status</a></div>
+  </div>
+  <div class="ln-footer-bottom"><span>© 2025 OpenDesk Inc. All rights reserved.</span><span>FERPA · COPPA · SOC 2 Type II</span></div>
+</div>
+
+<!-- ═══════════════════════ AUTH ═══════════════════════ -->
+<div class="page" id="auth">
+  <div class="auth-box">
+    <div class="auth-logo"><div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:1.2rem;color:var(--ink)">OpenDesk</span></div>
+    <div class="tab-row">
+      <button class="tab-btn" id="tab-login" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Create Account</button>
+    </div>
+    <div id="auth-err" class="auth-err"></div>
+
+    <!-- LOGIN FORM -->
+    <div id="login-form">
+      <h1>Welcome back</h1>
+      <p>Sign in to your OpenDesk account</p>
+      <div class="form-field"><label class="form-label">Email address</label><input class="form-input" id="l-email" type="email" placeholder="you@school.edu" autocomplete="email"></div>
+      <div class="form-field"><label class="form-label">Password</label><input class="form-input" id="l-pwd" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+      <button class="btn-full" id="login-btn" onclick="doLogin()">Sign in →</button>
+      <div style="margin-top:12px;padding:12px;background:var(--bg2);border-radius:9px;font-size:.75rem;color:var(--ink3)">
+        <strong style="color:var(--ink2)">Demo accounts:</strong><br>
+        Teacher: <code>teacher@opendesk.demo</code> / <code>Demo1234!</code><br>
+        Family: <code>magonzalez@email.com</code> / <code>Demo1234!</code>
+      </div>
+      <div class="auth-link">Don't have an account? <a onclick="switchTab('register')">Create one free →</a></div>
+      <div class="auth-link" style="margin-top:.5rem"><a onclick="showLanding()" style="color:var(--ink3)">← Back to home</a></div>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div id="register-form" style="display:none">
+      <h1>Create your account</h1>
+      <p>Join OpenDesk — free for teachers and families</p>
+      <div class="role-grid">
+        <div class="role-opt sel" id="role-teacher" onclick="selectRole('teacher')"><span class="role-icon">👩‍🏫</span><span class="role-lbl">Teacher / Staff</span></div>
+        <div class="role-opt" id="role-family" onclick="selectRole('family')"><span class="role-icon">👨‍👩‍👧</span><span class="role-lbl">Family / Parent</span></div>
+      </div>
+      <div class="form-row">
+        <div class="form-field"><label class="form-label">First name</label><input class="form-input" id="r-first" type="text" placeholder="Sarah" autocomplete="given-name"></div>
+        <div class="form-field"><label class="form-label">Last name</label><input class="form-input" id="r-last" type="text" placeholder="Thompson" autocomplete="family-name"></div>
+      </div>
+      <div class="form-field"><label class="form-label">Email address</label><input class="form-input" id="r-email" type="email" placeholder="you@school.edu" autocomplete="email"></div>
+      <div class="form-field"><label class="form-label">Password <span style="color:var(--ink4)">(min 6 chars)</span></label><input class="form-input" id="r-pwd" type="password" placeholder="Create a strong password" autocomplete="new-password"></div>
+      <div class="form-field"><label class="form-label">Phone <span style="color:var(--ink4)">(optional)</span></label><input class="form-input" id="r-phone" type="tel" placeholder="(555) 123-4567"></div>
+      <div class="form-field" id="lang-field" style="display:none"><label class="form-label">Your preferred language</label>
+        <select class="form-input" id="r-lang">
+          <option>English</option><option>Spanish</option><option>Somali</option><option>Vietnamese</option><option>Arabic</option><option>Chinese</option><option>French</option><option>Portuguese</option><option>Korean</option><option>Haitian Creole</option><option>Russian</option>
+        </select>
+      </div>
+      <button class="btn-full" id="reg-btn" onclick="doRegister()">Create account →</button>
+      <div class="auth-link">Already have an account? <a onclick="switchTab('login')">Sign in</a></div>
+      <div class="auth-link" style="margin-top:.5rem"><a onclick="showLanding()" style="color:var(--ink3)">← Back to home</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ APP ═══════════════════════ -->
+<div class="page" id="app">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sb-head">
+      <div class="sb-logo"><div class="sb-logo-mark"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div><span class="sb-logo-text">OpenDesk</span></div>
+      <div class="sb-school"><span id="sb-school-name">Oak Valley Elementary</span></div>
+    </div>
+    <div class="sb-body">
+      <div class="sb-section">
+        <div class="sb-sec-lbl">Main</div>
+        <div class="sb-item active" onclick="showPanel('dashboard',this)"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Dashboard</div>
+        <div class="sb-item" id="sb-messages" onclick="showPanel('messages',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Messages<span class="sb-badge" id="sb-unread-badge" style="display:none">0</span></div>
+        <div class="sb-item" id="sb-students" onclick="showPanel('students',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Students<span class="sb-badge blue" id="sb-students-badge" style="display:none">0</span></div>
+        <div class="sb-item" id="sb-announcements" onclick="showPanel('announcements',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>Announcements</div>
+        <div class="sb-item" id="sb-attendance" onclick="showPanel('attendance',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Attendance<span class="sb-badge amber" id="sb-att-badge" style="display:none">!</span></div>
+      </div>
+      <div class="sb-section" id="sb-admin-section" style="display:none">
+        <div class="sb-sec-lbl">Admin</div>
+        <div class="sb-item" onclick="showPanel('users',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0112 0v2"/></svg>All Users</div>
+      </div>
+    </div>
+    <div class="sb-foot">
+      <div class="sb-item" onclick="showPanel('profile',this)"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-2a8 8 0 0116 0v2"/></svg>Profile &amp; Settings</div>
+      <div class="sb-user" onclick="confirmLogout()">
+        <div class="sb-av" id="sb-av">U</div>
+        <div class="sb-user-info"><div class="name" id="sb-name">User</div><div class="role" id="sb-role">Loading...</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div><div class="topbar-title" id="topbar-title">Dashboard</div><div class="topbar-sub" id="topbar-sub">Welcome back</div></div>
+      </div>
+      <div class="topbar-right">
+        <div style="position:relative;">
+          <div class="icon-btn" onclick="toggleNotifs()" id="notif-btn">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            <div class="notif-dot" id="notif-dot" style="display:none"></div>
+          </div>
+          <div class="notif-dropdown" id="notif-dropdown">
+            <div class="notif-head"><h4>Notifications</h4><a onclick="readAllNotifs()" style="font-size:.75rem;cursor:pointer;color:var(--blue)">Mark all read</a></div>
+            <div id="notif-list"><div class="loading"><div class="spinner"></div></div></div>
+          </div>
+        </div>
+        <div class="sb-av" id="tb-av" style="width:34px;height:34px;cursor:pointer" onclick="showPanel('profile',null)">U</div>
+      </div>
+    </div>
+
+    <!-- PANELS -->
+    <div class="panels">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="panel-body">
+          <div class="metrics-grid" id="metrics-grid"><div class="loading"><div class="spinner"></div></div></div>
+          <div class="dash-grid">
+            <div class="card" id="recent-msgs-card"><div class="card-title">Recent Messages<a class="action-link" onclick="showPanel('messages',document.getElementById('sb-messages'))" style="font-size:.75rem">View all →</a></div><div id="recent-msgs-list"><div class="loading"><div class="spinner"></div></div></div></div>
+            <div class="card" id="engagement-card"><div class="card-title">Family Engagement</div><div id="engagement-body"><div class="loading"><div class="spinner"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MESSAGES ── -->
+      <div class="panel" id="panel-messages">
+        <div class="msg-layout" id="msg-layout">
+          <div class="convo-list">
+            <div class="convo-search">
+              <input type="text" placeholder="Search conversations…" id="convo-search-input" oninput="filterConvos(this.value)">
+              <button class="new-msg-btn" id="new-msg-btn" onclick="openNewMsgModal()"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Message</button>
+            </div>
+            <div class="convo-scroll" id="convo-scroll"><div class="loading"><div class="spinner"></div></div></div>
+          </div>
+          <div class="chat-area" id="chat-area">
+            <div class="chat-empty" id="chat-empty">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              <p>Select a conversation to start messaging</p>
+            </div>
+            <div id="chat-active" style="display:none;flex-direction:column;height:100%;">
+              <div class="chat-head">
+                <div class="chat-head-info">
+                  <div class="bav" id="chat-av" style="width:38px;height:38px;font-size:.8rem;background:linear-gradient(135deg,#2563eb,#0891b2)">?</div>
+                  <div class="chat-head-details"><h3 id="chat-name">Name</h3><p id="chat-sub">Details</p></div>
+                </div>
+                <div class="chat-head-actions">
+                  <div class="lang-indicator" id="chat-lang-btn" onclick="openLangModal()"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10"/></svg><span id="chat-lang-label">English</span></div>
+                  <div class="icon-btn" title="View student profile" onclick="viewStudentFromChat()"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                </div>
+              </div>
+              <div class="chat-messages" id="chat-messages"></div>
+              <div class="chat-input-wrap">
+                <div class="chat-tools">
+                  <div class="tool-chip" onclick="insertTemplate()"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Templates</div>
+                  <label class="tool-chip" style="cursor:pointer"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>Attach<input type="file" id="file-attach" style="display:none" onchange="handleFileAttach(this)"></label>
+                </div>
+                <div class="input-row">
+                  <textarea class="chat-ta" id="msg-input" placeholder="Type a message…" rows="1" onkeydown="handleMsgKey(event)" oninput="autoResize(this)"></textarea>
+                  <button class="send-btn" onclick="sendMessage()"><svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STUDENTS ── -->
+      <div class="panel" id="panel-students">
+        <div class="panel-body">
+          <div class="toolbar">
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="text" class="search-input" placeholder="Search students…" oninput="filterStudents(this.value)">
+            </div>
+            <div style="display:flex;gap:8px" id="student-actions"></div>
+          </div>
+          <div id="students-content"><div class="loading"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- ── ANNOUNCEMENTS ── -->
+      <div class="panel" id="panel-announcements">
+        <div class="panel-body">
+          <div id="compose-section"></div>
+          <div id="announcements-list"><div class="loading"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- ── ATTENDANCE ── -->
+      <div class="panel" id="panel-attendance">
+        <div class="panel-body">
+          <div id="attendance-content"><div class="loading"><div class="spinner"></div></div></div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE ── -->
+      <div class="panel" id="panel-profile">
+        <div class="panel-body">
+          <div class="profile-grid">
+            <div class="profile-av-card" id="profile-av-card"><div class="loading"><div class="spinner"></div></div></div>
+            <div>
+              <div class="card" style="margin-bottom:14px">
+                <div class="card-title">Edit Profile</div>
+                <div class="form-row" style="margin-bottom:10px">
+                  <div class="form-field"><label class="form-label">First name</label><input class="form-input" id="pf-first" type="text"></div>
+                  <div class="form-field"><label class="form-label">Last name</label><input class="form-input" id="pf-last" type="text"></div>
+                </div>
+                <div class="form-field"><label class="form-label">Phone</label><input class="form-input" id="pf-phone" type="tel"></div>
+                <div class="form-field"><label class="form-label">Preferred language</label>
+                  <select class="form-input" id="pf-lang">
+                    <option>English</option><option>Spanish</option><option>Somali</option><option>Vietnamese</option><option>Arabic</option><option>Chinese</option><option>French</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" onclick="saveProfile()">Save changes</button>
+              </div>
+              <div class="card">
+                <div class="card-title">Change Password</div>
+                <div class="form-field"><label class="form-label">Current password</label><input class="form-input" id="pw-old" type="password" placeholder="••••••••"></div>
+                <div class="form-field"><label class="form-label">New password</label><input class="form-input" id="pw-new" type="password" placeholder="••••••••"></div>
+                <div class="form-field"><label class="form-label">Confirm new password</label><input class="form-input" id="pw-confirm" type="password" placeholder="••••••••"></div>
+                <button class="btn btn-ghost" onclick="changePassword()">Update password</button>
+                <button class="btn btn-danger" onclick="confirmLogout()" style="margin-left:8px">Sign out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── USERS (admin) ── -->
+      <div class="panel" id="panel-users">
+        <div class="panel-body"><div id="users-content"><div class="loading"><div class="spinner"></div></div></div></div>
+      </div>
+
+    </div><!-- /panels -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- ── NEW MESSAGE MODAL ── -->
+<div class="modal-overlay" id="new-msg-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>New Conversation</h2><button class="modal-close" onclick="closeModal('new-msg-modal')">✕</button></div>
+    <div class="form-field"><label class="form-label">Select student / family</label>
+      <select class="form-input" id="nm-student-sel"><option value="">Loading…</option></select>
+    </div>
+    <div class="form-field"><label class="form-label">First message</label><textarea class="compose-ta" id="nm-body" placeholder="Hello! I wanted to reach out about…" rows="3"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      <button class="btn btn-ghost" onclick="closeModal('new-msg-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="startNewConvo()">Start conversation →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ADD STUDENT MODAL ── -->
+<div class="modal-overlay" id="add-student-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Add Student</h2><button class="modal-close" onclick="closeModal('add-student-modal')">✕</button></div>
+    <div class="form-row">
+      <div class="form-field"><label class="form-label">First name</label><input class="form-input" id="as-first" type="text"></div>
+      <div class="form-field"><label class="form-label">Last name</label><input class="form-input" id="as-last" type="text"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-field"><label class="form-label">Grade</label><input class="form-input" id="as-grade" type="text" placeholder="4"></div>
+      <div class="form-field"><label class="form-label">Student ID</label><input class="form-input" id="as-sid" type="text" placeholder="1234"></div>
+    </div>
+    <div class="form-field"><label class="form-label">Notes</label><textarea class="compose-ta" id="as-notes" rows="2" placeholder="Optional notes…"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-ghost" onclick="closeModal('add-student-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitAddStudent()">Add Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── LANG MODAL ── -->
+<div class="modal-overlay" id="lang-modal">
+  <div class="modal-box" style="max-width:380px">
+    <div class="modal-head"><h2>🌐 Family Language</h2><button class="modal-close" onclick="closeModal('lang-modal')">✕</button></div>
+    <p style="font-size:.82rem;color:var(--ink3);margin-bottom:14px">Messages will be auto-translated to/from this language.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px" id="lang-grid"></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn btn-ghost" onclick="closeModal('lang-modal')">Close</button></div>
+  </div>
+</div>
+
+<!-- ── TEMPLATES MODAL ── -->
+<div class="modal-overlay" id="tmpl-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h2>Message Templates</h2><button class="modal-close" onclick="closeModal('tmpl-modal')">✕</button></div>
+    <div id="tmpl-list"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+const API = '';  // relative base URL
+let token = localStorage.getItem('od_token') || '';
+let currentUser = null;
+let currentConvoId = null;
+let currentConvoData = null;
+let conversations = [];
+let students = [];
+let attendanceData = {};
+let pollingInterval = null;
+
+const LANGS = ['English','Spanish','Somali','Vietnamese','Arabic','Chinese','French','Portuguese','Korean','Haitian Creole','Russian'];
+const LANG_FLAGS = {English:'🇺🇸',Spanish:'🇲🇽',Somali:'🇸🇴',Vietnamese:'🇻🇳',Arabic:'🇸🇦',Chinese:'🇨🇳',French:'🇫🇷',Portuguese:'🇧🇷',Korean:'🇰🇷','Haitian Creole':'🇭🇹',Russian:'🇷🇺'};
+const TEMPLATES = [
+  {title:'Absence Alert',body:'Hi {name}, I wanted to let you know that {student} was absent today. Please reach out if there is anything we can do to support your family.'},
+  {title:'Great Progress',body:'Hi {name}! I wanted to share some great news — {student} has been doing excellent work this week. Keep up the encouragement at home!'},
+  {title:'Missing Assignment',body:'Hi {name}, {student} is missing an assignment that was due recently. Please encourage them to complete it as soon as possible.'},
+  {title:'Upcoming Field Trip',body:'Hi {name}! Just a reminder that we have a field trip coming up soon. Please make sure {student} brings their permission slip and a packed lunch.'},
+  {title:'Parent-Teacher Conference',body:'Hi {name}, I would love to schedule a time to discuss {student}\'s progress. Are you available next week for a brief meeting?'},
+  {title:'Behavior Concern',body:'Hi {name}, I wanted to reach out because {student} had a challenging day today. I\'d love to work together to support them. Can we find a time to talk?'},
+];
+const AV_COLORS = ['linear-gradient(135deg,#2563eb,#7c3aed)','linear-gradient(135deg,#059669,#0891b2)','linear-gradient(135deg,#d97706,#ef4444)','linear-gradient(135deg,#7c3aed,#ec4899)','linear-gradient(135deg,#0891b2,#059669)','linear-gradient(135deg,#dc2626,#d97706)'];
+
+// ═══════════════════════════════════════════════════════
+// API HELPERS
+// ═══════════════════════════════════════════════════════
+async function api(method, path, body=null, isForm=false) {
+  const opts = {method, headers: {}};
+  if (token) opts.headers['Authorization'] = `Bearer ${token}`;
+  if (body && !isForm) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(body); }
+  else if (body && isForm) { opts.body = body; }
+  const r = await fetch(API + path, opts);
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+function getAv(name, idx=0) {
+  return AV_COLORS[idx % AV_COLORS.length];
+}
+function initials(name='?') {
+  return name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+}
+function relTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts+'Z'), now = new Date(), diff = (now-d)/1000;
+  if (diff < 60) return 'just now';
+  if (diff < 3600) return Math.floor(diff/60)+'m ago';
+  if (diff < 86400) return Math.floor(diff/3600)+'h ago';
+  if (diff < 604800) return Math.floor(diff/86400)+'d ago';
+  return d.toLocaleDateString();
+}
+function escHtml(s='') { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ═══════════════════════════════════════════════════════
+// PAGE ROUTING
+// ═══════════════════════════════════════════════════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showLanding() { showPage('landing'); }
+function showAuth(tab='login') { showPage('auth'); switchTab(tab); }
+function showApp() { showPage('app'); }
+
+// ═══════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════
+let selectedRole = 'teacher';
+function selectRole(r) {
+  selectedRole = r;
+  ['teacher','family'].forEach(x => document.getElementById('role-'+x).classList.toggle('sel', x===r));
+  document.getElementById('lang-field').style.display = r==='family' ? 'block' : 'none';
+}
+function switchTab(t) {
+  document.getElementById('tab-login').classList.toggle('active', t==='login');
+  document.getElementById('tab-register').classList.toggle('active', t==='register');
+  document.getElementById('login-form').style.display = t==='login' ? 'block' : 'none';
+  document.getElementById('register-form').style.display = t==='register' ? 'block' : 'none';
+  document.getElementById('auth-err').style.display = 'none';
+}
+function showAuthErr(msg) {
+  const el = document.getElementById('auth-err');
+  el.textContent = msg; el.style.display = 'block';
+}
+async function doLogin() {
+  const btn = document.getElementById('login-btn');
+  const email = document.getElementById('l-email').value.trim();
+  const pwd   = document.getElementById('l-pwd').value;
+  if (!email || !pwd) { showAuthErr('Please enter your email and password.'); return; }
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  try {
+    const data = await api('POST','/api/auth/login',{email,password:pwd});
+    token = data.token;
+    localStorage.setItem('od_token', token);
+    currentUser = data.user;
+    await initApp();
+  } catch(e) { showAuthErr(e.message); }
+  btn.disabled = false; btn.textContent = 'Sign in →';
+}
+async function doRegister() {
+  const btn = document.getElementById('reg-btn');
+  const first = document.getElementById('r-first').value.trim();
+  const last  = document.getElementById('r-last').value.trim();
+  const email = document.getElementById('r-email').value.trim();
+  const pwd   = document.getElementById('r-pwd').value;
+  const phone = document.getElementById('r-phone').value.trim();
+  const lang  = document.getElementById('r-lang').value;
+  if (!first || !last || !email || !pwd) { showAuthErr('Please fill in all required fields.'); return; }
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  try {
+    const data = await api('POST','/api/auth/register',{first_name:first,last_name:last,email,password:pwd,role:selectedRole,language:lang,phone});
+    token = data.token;
+    localStorage.setItem('od_token', token);
+    currentUser = data.user;
+    await initApp();
+  } catch(e) { showAuthErr(e.message); }
+  btn.disabled = false; btn.textContent = 'Create account →';
+}
+function confirmLogout() {
+  if (confirm('Sign out of OpenDesk?')) logout();
+}
+function logout() {
+  token=''; localStorage.removeItem('od_token');
+  currentUser=null; currentConvoId=null;
+  if (pollingInterval) clearInterval(pollingInterval);
+  showPage('landing');
+}
+
+// ═══════════════════════════════════════════════════════
+// APP INIT
+// ═══════════════════════════════════════════════════════
+async function initApp() {
+  showApp();
+  // Sidebar
+  const u = currentUser;
+  const av = document.getElementById('sb-av');
+  const tbAv = document.getElementById('tb-av');
+  const inits = initials(`${u.first_name} ${u.last_name}`);
+  av.textContent = tbAv.textContent = inits;
+  av.style.background = tbAv.style.background = getAv(`${u.first_name} ${u.last_name}`);
+  document.getElementById('sb-name').textContent = `${u.first_name} ${u.last_name}`;
+  document.getElementById('sb-role').textContent = u.role.charAt(0).toUpperCase()+u.role.slice(1);
+
+  // Show admin section if needed
+  if (u.role === 'admin' || u.role === 'district_admin') {
+    document.getElementById('sb-admin-section').style.display = 'block';
+  }
+  // Hide students/add for family
+  if (u.role === 'family') {
+    document.getElementById('sb-students').querySelector('span:first-of-type').textContent = 'My Children';
+  }
+
+  await loadDashboard();
+  startPolling();
+}
+
+async function checkAuth() {
+  if (!token) { showPage('landing'); return; }
+  try {
+    const data = await api('GET','/api/auth/me');
+    currentUser = data.user;
+    await initApp();
+  } catch(e) { token=''; localStorage.removeItem('od_token'); showPage('landing'); }
+}
+
+// ═══════════════════════════════════════════════════════
+// PANEL NAVIGATION
+// ═══════════════════════════════════════════════════════
+const PANEL_META = {
+  dashboard:     {title:'Dashboard', sub:'Overview & recent activity'},
+  messages:      {title:'Messages',  sub:'Conversations with families'},
+  students:      {title:'Students',  sub:'Your class roster'},
+  announcements: {title:'Announcements', sub:'Broadcast to all families'},
+  attendance:    {title:'Attendance', sub:'Track daily attendance'},
+  profile:       {title:'Profile & Settings', sub:'Manage your account'},
+  users:         {title:'All Users', sub:'School directory'},
+};
+function showPanel(name, el) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  if (el) el.classList.add('active');
+  const meta = PANEL_META[name] || {title:name,sub:''};
+  document.getElementById('topbar-title').textContent = meta.title;
+  document.getElementById('topbar-sub').textContent = meta.sub;
+  // Lazy load panels
+  if (name==='messages')      loadConversations();
+  if (name==='students')      loadStudents();
+  if (name==='announcements') loadAnnouncements();
+  if (name==='attendance')    loadAttendance();
+  if (name==='profile')       loadProfile();
+  if (name==='users')         loadUsers();
+}
+
+// ═══════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════
+async function loadDashboard() {
+  try {
+    const data = await api('GET','/api/dashboard');
+    renderDashboard(data);
+    await loadNotifications();
+  } catch(e) { console.error(e); }
+}
+
+function renderDashboard(data) {
+  const metricsEl = document.getElementById('metrics-grid');
+  if (data.role === 'family') {
+    const kids = (data.students||[]).map(s=>`<strong>${s.first_name} ${s.last_name}</strong> · Grade ${s.grade||'?'}`).join('<br>');
+    metricsEl.innerHTML = `
+      <div class="metric"><div class="metric-icon" style="background:#eff6ff"><svg fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="metric-lbl">My Children</div><div class="metric-val">${data.students.length}</div><div class="metric-sub">${kids}</div></div>
+      <div class="metric"><div class="metric-icon" style="background:#ecfdf5"><svg fill="none" stroke="#059669" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="metric-lbl">Unread Messages</div><div class="metric-val">${data.unread_messages}</div><div class="metric-sub ${data.unread_messages>0?'down':'up'}">${data.unread_messages>0?`${data.unread_messages} need reply`:'All caught up!'}</div></div>
+      <div class="metric"><div class="metric-icon" style="background:#fff7ed"><svg fill="none" stroke="#d97706" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="metric-lbl">Recent Attendance</div><div class="metric-val">${(data.recent_attendance||[]).filter(a=>a.status==='present').length}/${(data.recent_attendance||[]).length}</div><div class="metric-sub">Days present this month</div></div>
+    `;
+    document.getElementById('recent-msgs-card').innerHTML = '<div class="card-title">Recent Attendance</div><div>'+((data.recent_attendance||[]).slice(0,6).map(a=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:.82rem"><span>${a.first_name} ${a.last_name} · ${a.date}</span><span class="pill ${a.status==='present'?'g':a.status==='absent'?'r':'a'}">${a.status}</span></div>`).join('')||'<div class="empty"><p>No recent attendance records</p></div>')+'</div>';
+    document.getElementById('engagement-card').innerHTML = '<div class="card-title">Your Teachers</div><div class="empty"><p>Message your teachers using the Messages panel</p></div>';
+    if (data.unread_messages > 0) {
+      document.getElementById('sb-unread-badge').textContent = data.unread_messages;
+      document.getElementById('sb-unread-badge').style.display = '';
+    }
+    return;
+  }
+  // Teacher/admin
+  const att = data.attendance_today || {};
+  metricsEl.innerHTML = `
+    <div class="metric"><div class="metric-icon" style="background:#eff6ff"><svg fill="none" stroke="#2563eb" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="metric-lbl">Total Students</div><div class="metric-val">${data.total_students}</div><div class="metric-sub up">${data.families_connected} families connected</div></div>
+    <div class="metric"><div class="metric-icon" style="background:#ecfdf5"><svg fill="none" stroke="#059669" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="metric-lbl">Unread Messages</div><div class="metric-val">${data.unread_messages}</div><div class="metric-sub ${data.unread_messages>0?'down':'up'}">${data.unread_messages>0?`${data.unread_messages} need replies`:'All caught up!'}</div></div>
+    <div class="metric"><div class="metric-icon" style="background:#fff7ed"><svg fill="none" stroke="#d97706" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="metric-lbl">Attendance Today</div><div class="metric-val">${att.pct||0}%</div><div class="metric-sub ${(att.absent||0)>0?'down':'up'}">${att.present||0} present · ${att.absent||0} absent</div></div>
+    <div class="metric"><div class="metric-icon" style="background:#ecfeff"><svg fill="none" stroke="#0891b2" stroke-width="2" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10"/></svg></div><div class="metric-lbl">Active Languages</div><div class="metric-val">${(data.active_languages||[]).length}</div><div class="metric-sub">${(data.active_languages||[]).map(l=>l.language).join(', ')||'English only'}</div></div>
+  `;
+  if (data.unread_messages > 0) {
+    document.getElementById('sb-unread-badge').textContent = data.unread_messages;
+    document.getElementById('sb-unread-badge').style.display = '';
+  }
+  if (att.absent > 0) document.getElementById('sb-att-badge').style.display = '';
+  // Recent messages
+  const msgs = data.recent_messages || [];
+  document.getElementById('recent-msgs-list').innerHTML = msgs.length ? msgs.map((m,i)=>`
+    <div class="activity-item" onclick="openConvoFromActivity('${m.conversation_id}')">
+      ${!m.is_read?'<div class="unread-dot"></div>':''}
+      <div class="av" style="background:${getAv(m.family_name,i)}">${initials(m.family_name)}</div>
+      <div class="activity-body">
+        <div class="activity-name">${escHtml(m.family_name)}</div>
+        <div class="activity-preview">${escHtml(m.body)}</div>
+        <div style="display:flex;gap:6px;align-items:center;margin-top:2px">
+          <span class="activity-time">${relTime(m.sent_at)}</span>
+          ${m.language&&m.language!=='English'?`<span class="lang-tag">🌐 ${escHtml(m.language)}</span>`:''}
+        </div>
+      </div>
+    </div>`).join('') : '<div class="empty"><p>No messages yet</p></div>';
+  // Engagement
+  const langs = data.active_languages || [];
+  document.getElementById('engagement-body').innerHTML = `
+    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:2rem;color:var(--blue)">${langs.length>0?Math.round(100*data.families_connected/Math.max(data.total_students,1)):0}%</div>
+    <div style="font-size:.78rem;color:var(--ink3);margin-bottom:14px">Family engagement rate</div>
+    ${langs.slice(0,5).map(l=>`
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+        <div style="font-size:.8rem;color:var(--ink2);width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${LANG_FLAGS[l.language]||'🌐'} ${escHtml(l.language)}</div>
+        <div style="flex:1;background:var(--bg3);border-radius:100px;height:6px;overflow:hidden"><div style="width:${Math.min(100,l.cnt*15)}%;height:100%;background:var(--blue);border-radius:100px"></div></div>
+        <div style="font-size:.78rem;font-weight:600;color:var(--ink);width:24px">${l.cnt}</div>
+      </div>`).join('')}
+  `;
+}
+
+// ═══════════════════════════════════════════════════════
+// MESSAGES
+// ═══════════════════════════════════════════════════════
+async function loadConversations() {
+  document.getElementById('convo-scroll').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  try {
+    const data = await api('GET','/api/conversations');
+    conversations = data.conversations || [];
+    renderConvoList(conversations);
+    // Populate new-msg student selector
+    loadStudentsForNewMsg();
+  } catch(e) { document.getElementById('convo-scroll').innerHTML = '<div class="empty"><p>Failed to load conversations</p></div>'; }
+}
+
+function renderConvoList(convos) {
+  const el = document.getElementById('convo-scroll');
+  if (!convos.length) { el.innerHTML = '<div class="empty"><p>No conversations yet</p></div>'; return; }
+  el.innerHTML = convos.map((c,i)=>{
+    const isTeacher = currentUser.role !== 'family';
+    const name = isTeacher ? c.family_name : c.teacher_name;
+    const stu  = c.student_name ? `${c.student_name} · Gr${c.student_grade||'?'}` : '';
+    const lang = c.family_lang && c.family_lang!=='English' ? `<span class="ctag" style="background:var(--cyan-l);color:var(--cyan)">🌐 ${escHtml(c.family_lang)}</span>` : '';
+    const unread = c.unread_count>0 ? `<div class="unread-badge">${c.unread_count}</div>` : '';
+    return `<div class="convo-item${currentConvoId===c.id?' active':''}" onclick="openConvo('${c.id}',${i})" id="convo-${c.id}">
+      <div class="av" style="background:${getAv(name,i)};width:36px;height:36px;font-size:.74rem">${initials(name||'?')}</div>
+      <div class="convo-body">
+        <div class="convo-name">${escHtml(name||'Unknown')}<span class="convo-time">${relTime(c.last_message_at)}</span></div>
+        <div class="convo-preview">${escHtml(c.last_message||'Start the conversation…')}</div>
+        <div class="convo-meta">${stu?`<span class="ctag" style="background:var(--blue-l);color:var(--blue)">${escHtml(stu)}</span>`:''} ${lang}</div>
+      </div>
+      ${unread}
+    </div>`;
+  }).join('');
+}
+
+function filterConvos(q) {
+  const filtered = conversations.filter(c=>{
+    const name = currentUser.role!=='family' ? c.family_name : c.teacher_name;
+    return (name||'').toLowerCase().includes(q.toLowerCase()) || (c.student_name||'').toLowerCase().includes(q.toLowerCase());
+  });
+  renderConvoList(filtered);
+}
+
+async function openConvoFromActivity(convoId) {
+  showPanel('messages', document.getElementById('sb-messages'));
+  await loadConversations();
+  openConvo(convoId, conversations.findIndex(c=>c.id===convoId));
+}
+
+async function openConvo(convoId, idx=0) {
+  currentConvoId = convoId;
+  currentConvoData = conversations.find(c=>c.id===convoId) || {id:convoId};
+  // Mark active
+  document.querySelectorAll('.convo-item').forEach(el=>el.classList.remove('active'));
+  const el = document.getElementById('convo-'+convoId);
+  if (el) el.classList.add('active');
+  // Show chat UI
+  document.getElementById('chat-empty').style.display = 'none';
+  const chatActive = document.getElementById('chat-active');
+  chatActive.style.display = 'flex';
+  const isTeacher = currentUser.role !== 'family';
+  const name = isTeacher ? (currentConvoData.family_name||'Family') : (currentConvoData.teacher_name||'Teacher');
+  const sub  = `${currentConvoData.student_name||''} ${currentConvoData.student_name?' · ':''} ${currentConvoData.family_lang&&currentConvoData.family_lang!=='English'?`🌐 Auto-translating: ${currentConvoData.family_lang} ↔ English`:''}`;
+  document.getElementById('chat-av').textContent = initials(name);
+  document.getElementById('chat-av').style.background = getAv(name, idx);
+  document.getElementById('chat-name').textContent = name;
+  document.getElementById('chat-sub').textContent = sub;
+  document.getElementById('chat-lang-label').textContent = `${LANG_FLAGS[currentConvoData.family_lang]||'🌐'} ${currentConvoData.family_lang||'English'}`;
+  // Load messages
+  document.getElementById('chat-messages').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  await loadMessages(convoId);
+  document.getElementById('msg-input').focus();
+}
+
+async function loadMessages(convoId) {
+  try {
+    const data = await api('GET',`/api/conversations/${convoId}/messages?per_page=100`);
+    renderMessages(data.messages||[]);
+    // Remove unread badge
+    const badge = document.querySelector(`#convo-${convoId} .unread-badge`);
+    if (badge) badge.remove();
+    // Update sidebar badge
+    const total = conversations.reduce((s,c)=>s+(c.id===convoId?0:c.unread_count||0),0);
+    const sbBadge = document.getElementById('sb-unread-badge');
+    if (total > 0) { sbBadge.textContent=total; sbBadge.style.display=''; }
+    else sbBadge.style.display='none';
+  } catch(e) { document.getElementById('chat-messages').innerHTML = '<div class="empty"><p>Failed to load messages</p></div>'; }
+}
+
+function renderMessages(msgs) {
+  const el = document.getElementById('chat-messages');
+  if (!msgs.length) { el.innerHTML = '<div class="chat-empty"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><p>No messages yet — say hello!</p></div>'; return; }
+  let lastDate = '';
+  el.innerHTML = msgs.map(m=>{
+    const out = m.sender_id === currentUser.id;
+    const dStr = new Date((m.sent_at||'')+'Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    const dateDiv = dStr!==lastDate ? `<div class="date-divider"><span>${dStr}</span></div>` : '';
+    lastDate = dStr;
+    const time = new Date((m.sent_at||'')+'Z').toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+    const bInits = initials(m.sender_name||'?');
+    const bStyle = `background:${getAv(m.sender_name,out?1:0)};width:26px;height:26px;font-size:.6rem`;
+    const attHtml = m.attachment_url ? `<div class="att-chip ${out?'':'in'}" onclick="window.open('${escHtml(m.attachment_url)}','_blank')"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="13" height="13"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>${escHtml(m.attachment_name||'Attachment')}</div>` : '';
+    const transHtml = m.body_translated ? `<div class="trans-bubble"><div class="trans-lbl">🌐 ${out?'Auto-translated to '+escHtml(m.translated_lang):'Translated from '+escHtml(m.original_lang)}</div>${escHtml(m.body_translated)}</div>` : '';
+    return `${dateDiv}
+      <div class="bubble-wrap ${out?'out':''}">
+        ${!out?`<div class="bav" style="${bStyle}">${bInits}</div>`:''}
+        <div>
+          <div class="bubble ${out?'out':'in'}">${escHtml(m.body)}${attHtml}</div>
+          ${transHtml}
+          <div class="bubble-meta ${out?'right':''}">${time}</div>
+        </div>
+        ${out?`<div class="bav" style="${bStyle}">${bInits}</div>`:''}
+      </div>`;
+  }).join('');
+  el.scrollTop = el.scrollHeight;
+}
+
+async function sendMessage() {
+  if (!currentConvoId) return;
+  const input = document.getElementById('msg-input');
+  const body  = input.value.trim();
+  const file  = document.getElementById('file-attach').files[0];
+  if (!body && !file) return;
+  const btn = document.querySelector('.send-btn');
+  btn.disabled = true;
+  try {
+    let payload;
+    if (file) {
+      const fd = new FormData();
+      fd.append('body', body||'(attachment)');
+      fd.append('file', file);
+      await api('POST',`/api/conversations/${currentConvoId}/messages`,fd,true);
+      document.getElementById('file-attach').value = '';
+    } else {
+      await api('POST',`/api/conversations/${currentConvoId}/messages`,{body});
+    }
+    input.value = '';
+    input.style.height = '40px';
+    await loadMessages(currentConvoId);
+    // Update convo list preview
+    const convo = conversations.find(c=>c.id===currentConvoId);
+    if (convo) { convo.last_message = body; convo.last_message_at = new Date().toISOString(); }
+    renderConvoList(conversations);
+    document.getElementById('convo-'+currentConvoId)?.classList.add('active');
+  } catch(e) { showToast(e.message,'err'); }
+  btn.disabled = false;
+}
+
+function handleMsgKey(e) {
+  if (e.key==='Enter'&&!e.shiftKey) { e.preventDefault(); sendMessage(); }
+}
+function autoResize(el) { el.style.height='40px'; el.style.height=Math.min(el.scrollHeight,120)+'px'; }
+function handleFileAttach(input) {
+  if (input.files[0]) showToast(`📎 ${input.files[0].name} ready to send`);
+}
+
+// New message
+async function loadStudentsForNewMsg() {
+  try {
+    const data = await api('GET','/api/students');
+    students = data.students||[];
+    const sel = document.getElementById('nm-student-sel');
+    sel.innerHTML = '<option value="">Select a student…</option>'+students.map(s=>`<option value="${s.id}">${escHtml(s.first_name)} ${escHtml(s.last_name)} — ${escHtml(s.family_name||'No family linked')}</option>`).join('');
+  } catch(e){}
+}
+function openNewMsgModal() {
+  document.getElementById('nm-body').value='';
+  openModal('new-msg-modal');
+}
+async function startNewConvo() {
+  const stuId = document.getElementById('nm-student-sel').value;
+  const body  = document.getElementById('nm-body').value.trim();
+  if (!stuId) { showToast('Please select a student','err'); return; }
+  const stu = students.find(s=>s.id===stuId);
+  if (!stu) return;
+  try {
+    // Find or create conversation
+    let convoId;
+    const existing = conversations.find(c=>c.student_id===stuId);
+    if (existing) {
+      convoId = existing.id;
+    } else {
+      const data = await api('POST','/api/conversations',{student_id:stuId, family_id: stu.family_id||null, teacher_id: currentUser.id});
+      convoId = data.conversation_id;
+    }
+    closeModal('new-msg-modal');
+    await loadConversations();
+    await openConvo(convoId);
+    if (body) {
+      document.getElementById('msg-input').value = body;
+      await sendMessage();
+    }
+  } catch(e) { showToast(e.message,'err'); }
+}
+
+// Language picker
+const LANG_OPTS = LANGS.map(l=>({l,f:LANG_FLAGS[l]||'🌐'}));
+function openLangModal() {
+  const grid = document.getElementById('lang-grid');
+  const cur  = currentConvoData?.family_lang||'English';
+  grid.innerHTML = LANG_OPTS.map(({l,f})=>`<div onclick="setConvoLang('${l}')" style="padding:8px;border:1.5px solid ${l===cur?'var(--blue)':'var(--border)'};border-radius:8px;text-align:center;cursor:pointer;background:${l===cur?'var(--blue-l)':'transparent'};font-size:.78rem;transition:.12s">${f} ${l}</div>`).join('');
+  openModal('lang-modal');
+}
+function setConvoLang(lang) {
+  if (currentConvoData) {
+    currentConvoData.family_lang = lang;
+    const c = conversations.find(c=>c.id===currentConvoId);
+    if (c) c.family_lang = lang;
+  }
+  document.getElementById('chat-lang-label').textContent = `${LANG_FLAGS[lang]||'🌐'} ${lang}`;
+  closeModal('lang-modal');
+  showToast(`Language set to ${lang} — messages will auto-translate`);
+}
+
+// Templates
+function insertTemplate() {
+  if (!currentConvoData) return;
+  const name = currentConvoData.family_name?.split(' ')[0]||'there';
+  const stu  = currentConvoData.student_name?.split(' ')[0]||'your child';
+  const el   = document.getElementById('tmpl-list');
+  el.innerHTML = TEMPLATES.map((t,i)=>`
+    <div style="padding:10px;border:1px solid var(--border);border-radius:9px;margin-bottom:8px;cursor:pointer;transition:.12s" onmouseover="this.style.background='var(--bg2)'" onmouseout="this.style.background=''" onclick="useTmpl(${i},'${name}','${stu}')">
+      <div style="font-weight:600;font-size:.82rem;margin-bottom:3px">${escHtml(t.title)}</div>
+      <div style="font-size:.78rem;color:var(--ink3)">${escHtml(t.body.replace('{name}',name).replace('{student}',stu))}</div>
+    </div>`).join('');
+  openModal('tmpl-modal');
+}
+function useTmpl(i, name, stu) {
+  const body = TEMPLATES[i].body.replace('{name}',name).replace('{student}',stu);
+  document.getElementById('msg-input').value = body;
+  document.getElementById('msg-input').focus();
+  closeModal('tmpl-modal');
+}
+
+function viewStudentFromChat() {
+  if (!currentConvoData?.student_name) return;
+  showPanel('students', document.getElementById('sb-students'));
+}
+
+// ═══════════════════════════════════════════════════════
+// STUDENTS
+// ═══════════════════════════════════════════════════════
+async function loadStudents() {
+  document.getElementById('students-content').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  try {
+    const data = await api('GET','/api/students');
+    students = data.students||[];
+    renderStudents(students);
+    // Show add button for teachers
+    if (currentUser.role !== 'family') {
+      document.getElementById('student-actions').innerHTML = `<button class="btn btn-primary" onclick="openModal('add-student-modal')"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Student</button>`;
+    }
+    document.getElementById('sb-students-badge').textContent = students.length;
+    document.getElementById('sb-students-badge').style.display = '';
+  } catch(e) { document.getElementById('students-content').innerHTML = '<div class="empty"><p>Failed to load students</p></div>'; }
+}
+
+function renderStudents(list) {
+  if (!list.length) { document.getElementById('students-content').innerHTML = '<div class="empty"><svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" width="48" height="48"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><p>No students yet — add your first student!</p></div>'; return; }
+  const isTeacher = currentUser.role !== 'family';
+  document.getElementById('students-content').innerHTML = `<table>
+    <thead><tr>
+      <th>Student</th>
+      ${isTeacher?'<th>Family</th><th>Language</th>':''}
+      <th>Grade</th>
+      <th>Attendance (30d)</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr></thead>
+    <tbody>${list.map((s,i)=>{
+      const abs = s.absences_30d||0;
+      const pct = Math.max(0,Math.round((1-abs/20)*100));
+      const status = abs>=8?['r','Chronic']:abs>=3?['a','Watch']:['g','On Track'];
+      return `<tr>
+        <td><div class="stud-name">${escHtml(s.first_name)} ${escHtml(s.last_name)}</div><div style="font-size:.72rem;color:var(--ink4)">ID: ${escHtml(s.student_id||'—')}</div></td>
+        ${isTeacher?`<td>${escHtml(s.family_name||'—')}<div style="font-size:.72rem;color:var(--ink4)">${escHtml(s.family_email||'')}</div></td><td>${s.family_lang&&s.family_lang!=='English'?`<span class="pill b">🌐 ${escHtml(s.family_lang)}</span>`:escHtml(s.family_lang||'English')}</td>`:''}
+        <td>${escHtml(s.grade||'—')}</td>
+        <td>${pct}% <div style="width:60px;height:4px;background:var(--bg3);border-radius:100px;overflow:hidden;display:inline-block;margin-left:6px"><div style="width:${pct}%;height:100%;background:${abs>=8?'var(--red)':abs>=3?'var(--amber)':'var(--green)'};border-radius:100px"></div></div></td>
+        <td><span class="pill ${status[0]}">${status[1]}</span></td>
+        <td>
+          ${isTeacher?`<a class="action-link" onclick="msgStudent('${s.id}')">Message →</a>`:''}
+          <a class="action-link" onclick="showPanel('attendance',document.getElementById('sb-attendance'))" style="margin-left:8px">Attendance</a>
+        </td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+
+function filterStudents(q) {
+  const filtered = students.filter(s=>`${s.first_name} ${s.last_name} ${s.family_name||''} ${s.student_id||''}`.toLowerCase().includes(q.toLowerCase()));
+  renderStudents(filtered);
+}
+
+async function msgStudent(stuId) {
+  const stu = students.find(s=>s.id===stuId);
+  if (!stu) return;
+  showPanel('messages', document.getElementById('sb-messages'));
+  await loadConversations();
+  const existing = conversations.find(c=>c.student_id===stuId);
+  if (existing) { openConvo(existing.id); return; }
+  // Create new
+  document.getElementById('nm-student-sel').value = stuId;
+  openModal('new-msg-modal');
+}
+
+async function submitAddStudent() {
+  const first = document.getElementById('as-first').value.trim();
+  const last  = document.getElementById('as-last').value.trim();
+  if (!first || !last) { showToast('First and last name are required','err'); return; }
+  try {
+    await api('POST','/api/students',{
+      first_name:first, last_name:last,
+      grade: document.getElementById('as-grade').value.trim(),
+      student_id: document.getElementById('as-sid').value.trim(),
+      notes: document.getElementById('as-notes').value.trim(),
+    });
+    closeModal('add-student-modal');
+    showToast(`${first} ${last} added successfully!`);
+    loadStudents();
+  } catch(e) { showToast(e.message,'err'); }
+}
+
+// ═══════════════════════════════════════════════════════
+// ANNOUNCEMENTS
+// ═══════════════════════════════════════════════════════
+async function loadAnnouncements() {
+  document.getElementById('announcements-list').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  const isTeacher = currentUser.role!=='family';
+  // Compose section for teachers
+  document.getElementById('compose-section').innerHTML = isTeacher ? `
+    <div class="ann-compose">
+      <h3>📢 Send Announcement</h3>
+      <div class="compose-field"><label class="compose-label">Subject</label><input class="compose-input" id="ann-subj" type="text" placeholder="e.g. Field Trip Next Friday – Permission Slips Needed"></div>
+      <div class="compose-field"><label class="compose-label">Message — will be auto-translated for each family</label><textarea class="compose-ta" id="ann-body" rows="4" placeholder="Write your announcement here…"></textarea></div>
+      <div class="compose-row">
+        <label class="toggle-label"><input type="checkbox" id="ann-sms" checked> Send via SMS</label>
+        <label class="toggle-label"><input type="checkbox" id="ann-trans" checked> 🌐 Auto-translate (150+ languages)</label>
+        <button class="btn btn-primary" onclick="sendAnnouncement()" style="margin-left:auto">Send to All Families →</button>
+      </div>
+    </div>` : '';
+  try {
+    const data = await api('GET','/api/announcements');
+    const anns = data.announcements||[];
+    document.getElementById('announcements-list').innerHTML = anns.length ? anns.map(a=>`
+      <div class="ann-card">
+        <div class="ann-badges">
+          <span class="ann-badge" style="background:#dbeafe;color:#1e40af">All Families</span>
+          ${a.auto_trans?'<span class="ann-badge" style="background:#cffafe;color:#0e7490">🌐 Auto-translated</span>':''}
+          ${currentUser.role==='family'&&!a.is_read?'<span class="ann-badge" style="background:#fef3c7;color:#92400e">New</span>':''}
+        </div>
+        <div class="ann-title">${escHtml(a.subject)}</div>
+        <div class="ann-body">${escHtml(a.body)}</div>
+        <div class="ann-stats">
+          <span><strong>${a.sent_count||0}</strong> sent</span>
+          <span><strong>${a.read_count||0}</strong> read</span>
+          <span style="color:var(--ink4)">${new Date((a.created_at||'')+'Z').toLocaleDateString()}</span>
+          ${currentUser.role==='family'&&!a.is_read?`<a onclick="markAnnRead('${a.id}',this)" style="color:var(--blue);cursor:pointer;font-size:.78rem;font-weight:500">Mark as read</a>`:''}
+        </div>
+      </div>`).join('') : '<div class="empty"><p>No announcements yet</p></div>';
+  } catch(e) { document.getElementById('announcements-list').innerHTML = '<div class="empty"><p>Failed to load announcements</p></div>'; }
+}
+
+async function sendAnnouncement() {
+  const subj = document.getElementById('ann-subj')?.value.trim();
+  const body = document.getElementById('ann-body')?.value.trim();
+  if (!subj || !body) { showToast('Please fill in subject and message','err'); return; }
+  try {
+    const data = await api('POST','/api/announcements',{
+      subject:subj, body,
+      send_sms: document.getElementById('ann-sms')?.checked,
+      auto_trans: document.getElementById('ann-trans')?.checked,
+    });
+    showToast(`📢 Announcement sent to ${data.sent_count} families!`);
+    document.getElementById('ann-subj').value='';
+    document.getElementById('ann-body').value='';
+    loadAnnouncements();
+  } catch(e) { showToast(e.message,'err'); }
+}
+
+async function markAnnRead(annId, el) {
+  try { await api('POST',`/api/announcements/${annId}/read`); el.remove(); } catch(e){}
+}
+
+// ═══════════════════════════════════════════════════════
+// ATTENDANCE
+// ═══════════════════════════════════════════════════════
+async function loadAttendance(date=null) {
+  const today = date || new Date().toISOString().split('T')[0];
+  document.getElementById('attendance-content').innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  try {
+    const [attData, statsData] = await Promise.all([
+      api('GET',`/api/attendance?date=${today}`),
+      api('GET','/api/attendance/stats'),
+    ]);
+    renderAttendance(attData, statsData, today);
+  } catch(e) { document.getElementById('attendance-content').innerHTML = '<div class="empty"><p>Failed to load attendance</p></div>'; }
+}
+
+function renderAttendance(attData, statsData, date) {
+  const records = attData.attendance||[];
+  const stats   = statsData.stats||[];
+  const isTeacher = currentUser.role !== 'family';
+  attendanceData = {};
+  records.forEach(r=>{ attendanceData[r.student_id] = r.status||''; });
+
+  const alerts = stats.filter(s=>s.absent_days>=3).map(s=>`
+    <div class="att-alert ${s.absent_days>=8?'danger':'warn'}">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div><strong>${escHtml(s.first_name)} ${escHtml(s.last_name)}</strong>: ${s.absent_days} absent day${s.absent_days!==1?'s':''} in last 30 days (${s.pct||0}% attendance) ${s.absent_days>=8?'— <strong>Chronic Absenteeism</strong>':''}</div>
+    </div>`).join('');
+
+  const statsHtml = stats.length ? `<div class="att-stats-grid">${stats.slice(0,4).map(s=>`
+    <div class="att-stat-card">
+      <div class="att-stat-top">
+        <div><div style="font-weight:600;font-size:.85rem">${escHtml(s.first_name)} ${escHtml(s.last_name)}</div><div style="font-size:.72rem;color:var(--ink3)">${s.present_days||0}P · ${s.absent_days||0}A · ${s.late_days||0}L</div></div>
+        <div class="att-pct" style="color:${(s.pct||0)>=90?'var(--green)':(s.pct||0)>=80?'var(--amber)':'var(--red)'}">${s.pct||0}%</div>
+      </div>
+      <div class="att-bar"><div class="att-bar-fill" style="width:${s.pct||0}%;background:${(s.pct||0)>=90?'var(--green)':(s.pct||0)>=80?'var(--amber)':'var(--red)'}"></div></div>
+    </div>`).join('')}</div>` : '';
+
+  const tableHtml = isTeacher && records.length ? `
+    <div class="card">
+      <div class="card-title">Today's Attendance — ${date}<div>${records.filter(r=>r.status==='present').length}/${records.length} present</div></div>
+      <table>
+        <thead><tr><th>Student</th><th>Status</th><th>Family</th><th>Language</th><th>Note</th><th>Notify</th></tr></thead>
+        <tbody>${records.map(r=>`<tr>
+          <td><div class="stud-name">${escHtml(r.first_name)} ${escHtml(r.last_name)}</div></td>
+          <td><div class="att-status-btns">
+            <button class="att-btn ${r.status==='present'?'present':''}" onclick="setStatus('${r.student_id}','present',this)">Present</button>
+            <button class="att-btn ${r.status==='absent'?'absent':''}" onclick="setStatus('${r.student_id}','absent',this)">Absent</button>
+            <button class="att-btn ${r.status==='late'?'late':''}" onclick="setStatus('${r.student_id}','late',this)">Late</button>
+          </div></td>
+          <td>${escHtml(r.family_name||'—')}</td>
+          <td>${r.family_lang&&r.family_lang!=='English'?`<span class="pill b">🌐 ${escHtml(r.family_lang)}</span>`:escHtml(r.family_lang||'English')}</td>
+          <td><input type="text" placeholder="Optional note" value="${escHtml(r.note||'')}" style="border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:.75rem;width:110px;outline:none" id="note-${r.student_id}"></td>
+          <td>${r.status==='absent'?`<button class="btn btn-ghost btn-sm" onclick="notifyAbsent('${r.student_id}','${escHtml(r.first_name)}','${escHtml(r.family_name||'')}')">Notify</button>`:'—'}</td>
+        </tr>`).join('')}</tbody>
+      </table>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn btn-primary" onclick="saveAttendance('${date}')">Save Attendance</button>
+        <button class="btn btn-ghost" onclick="notifyAllAbsent('${date}')">Notify All Absent Families</button>
+      </div>
+    </div>` : (!isTeacher ? `<div class="card"><div class="card-title">Recent Attendance</div>${records.map(r=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:.83rem"><span>${escHtml(r.first_name)} ${escHtml(r.last_name)} · ${escHtml(r.date||'')}</span><span class="pill ${r.status==='present'?'g':r.status==='absent'?'r':'a'}">${r.status}</span></div>`).join('')||'<div class="empty"><p>No recent records</p></div>'}</div>` : '<div class="empty"><p>No attendance records for this date</p></div>');
+
+  document.getElementById('attendance-content').innerHTML = `
+    ${isTeacher?`<div class="att-controls">
+      <input type="date" id="att-date" value="${date}" onchange="loadAttendance(this.value)" style="padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);font-size:.83rem;font-family:inherit">
+      <button class="btn btn-ghost btn-sm" onclick="loadAttendance()">Today</button>
+    </div>`:''}
+    ${alerts}
+    <div style="margin-bottom:16px"><div style="font-weight:700;font-size:.85rem;margin-bottom:10px">30-Day Attendance Overview</div>${statsHtml}</div>
+    ${tableHtml}
+  `;
+}
+
+function setStatus(stuId, status, btn) {
+  attendanceData[stuId] = status;
+  btn.closest('.att-status-btns').querySelectorAll('.att-btn').forEach(b=>{b.classList.remove('present','absent','late')});
+  btn.classList.add(status);
+}
+
+async function saveAttendance(date) {
+  const records = Object.entries(attendanceData).map(([student_id,status])=>({
+    student_id, status,
+    note: document.getElementById('note-'+student_id)?.value||''
+  }));
+  try {
+    await api('POST','/api/attendance',{date, records});
+    showToast(`Attendance saved for ${date}`);
+  } catch(e) { showToast(e.message,'err'); }
+}
+
+function notifyAbsent(stuId, stuName, famName) {
+  showToast(`📱 Absence alert sent to ${famName} for ${stuName}`);
+}
+function notifyAllAbsent(date) {
+  const absent = Object.entries(attendanceData).filter(([,s])=>s==='absent');
+  if (!absent.length) { showToast('No absent students to notify'); return; }
+  showToast(`📱 Absence alerts sent to ${absent.length} family${absent.length!==1?'s':''}`);
+}
+
+// ═══════════════════════════════════════════════════════
+// PROFILE
+// ═══════════════════════════════════════════════════════
+function loadProfile() {
+  const u = currentUser;
+  if (!u) return;
+  const avColor = getAv(`${u.first_name} ${u.last_name}`);
+  document.getElementById('profile-av-card').innerHTML = `
+    <div class="profile-av-big" style="background:${avColor}">${initials(u.first_name+' '+u.last_name)}</div>
+    <h2>${escHtml(u.first_name)} ${escHtml(u.last_name)}</h2>
+    <span class="role-lbl-p">${u.role.charAt(0).toUpperCase()+u.role.slice(1)}</span>
+    <div style="font-size:.82rem;color:var(--ink3);margin-bottom:.5rem">${escHtml(u.email)}</div>
+    ${u.phone?`<div style="font-size:.82rem;color:var(--ink3);margin-bottom:.5rem">${escHtml(u.phone)}</div>`:''}
+    <div class="since">Member since ${new Date((u.created_at||'')+'Z').toLocaleDateString('en-US',{month:'long',year:'numeric'})}</div>
+  `;
+  document.getElementById('pf-first').value = u.first_name||'';
+  document.getElementById('pf-last').value  = u.last_name||'';
+  document.getElementById('pf-phone').value = u.phone||'';
+  document.getElementById('pf-lang').value  = u.language||'English';
+}
+async function saveProfile() {
+  try {
+    const data = await api('PUT','/api/auth/update-profile',{
+      first_name: document.getElementById('pf-first').value.trim(),
+      last_name:  document.getElementById('pf-last').value.trim(),
+      phone:      document.getElementById('pf-phone').value.trim(),
+      language:   document.getElementById('pf-lang').value,
+    });
+    currentUser = data.user;
+    document.getElementById('sb-name').textContent = `${currentUser.first_name} ${currentUser.last_name}`;
+    document.getElementById('sb-av').textContent = initials(`${currentUser.first_name} ${currentUser.last_name}`);
+    loadProfile();
+    showToast('Profile updated!');
+  } catch(e) { showToast(e.message,'err'); }
+}
+async function changePassword() {
+  const old_pw = document.getElementById('pw-old').value;
+  const new_pw = document.getElementById('pw-new').value;
+  const conf   = document.getElementById('pw-confirm').value;
+  if (!old_pw || !new_pw) { showToast('Please fill in all password fields','err'); return; }
+  if (new_pw !== conf)    { showToast('New passwords do not match','err'); return; }
+  try {
+    await api('PUT','/api/auth/change-password',{old_password:old_pw,new_password:new_pw});
+    document.getElementById('pw-old').value = document.getElementById('pw-new').value = document.getElementById('pw-confirm').value = '';
+    showToast('Password changed successfully!');
+  } catch(e) { showToast(e.message,'err'); }
+}
+
+// ═══════════════════════════════════════════════════════
+// USERS (admin)
+// ═══════════════════════════════════════════════════════
+async function loadUsers() {
+  try {
+    const data = await api('GET','/api/users');
+    const users = data.users||[];
+    document.getElementById('users-content').innerHTML = `<table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Language</th><th>Last Seen</th><th>Status</th></tr></thead>
+      <tbody>${users.map((u,i)=>`<tr>
+        <td><div style="display:flex;align-items:center;gap:8px"><div class="av" style="background:${getAv(u.first_name,i)};width:28px;height:28px;font-size:.6rem">${initials(u.first_name+' '+u.last_name)}</div><div class="stud-name">${escHtml(u.first_name)} ${escHtml(u.last_name)}</div></div></td>
+        <td>${escHtml(u.email)}</td>
+        <td><span class="pill b">${escHtml(u.role)}</span></td>
+        <td>${escHtml(u.language||'English')}</td>
+        <td>${relTime(u.last_seen)}</td>
+        <td><span class="pill ${u.is_active?'g':'r'}">${u.is_active?'Active':'Inactive'}</span></td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+  } catch(e) { document.getElementById('users-content').innerHTML = '<div class="empty"><p>Access denied or failed to load users</p></div>'; }
+}
+
+// ═══════════════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════════════
+async function loadNotifications() {
+  try {
+    const data = await api('GET','/api/notifications');
+    const notifs = data.notifications||[];
+    const unread = data.unread||0;
+    document.getElementById('notif-dot').style.display = unread>0?'':'none';
+    document.getElementById('notif-list').innerHTML = notifs.length ? notifs.map(n=>`
+      <div class="notif-item ${n.is_read?'':'unread'}" onclick="handleNotifClick('${n.type}','${n.ref_id||''}')">
+        <h5>${escHtml(n.title)}</h5>
+        <p>${escHtml(n.body)}</p>
+        <div class="notif-time">${relTime(n.created_at)}</div>
+      </div>`).join('') : '<div class="empty" style="padding:1.5rem"><p>No notifications</p></div>';
+  } catch(e){}
+}
+async function readAllNotifs() {
+  try { await api('POST','/api/notifications/read-all'); document.getElementById('notif-dot').style.display='none'; await loadNotifications(); } catch(e){}
+}
+function toggleNotifs() {
+  const dd = document.getElementById('notif-dropdown');
+  dd.classList.toggle('open');
+  if (dd.classList.contains('open')) loadNotifications();
+}
+function handleNotifClick(type, refId) {
+  document.getElementById('notif-dropdown').classList.remove('open');
+  if (type==='message'&&refId) { showPanel('messages',document.getElementById('sb-messages')); setTimeout(()=>openConvoFromActivity(refId),500); }
+  else if (type==='announcement') showPanel('announcements',document.getElementById('sb-announcements'));
+  else if (type==='attendance') showPanel('attendance',document.getElementById('sb-attendance'));
+}
+document.addEventListener('click', e=>{
+  const dd = document.getElementById('notif-dropdown');
+  const btn = document.getElementById('notif-btn');
+  if (dd&&!dd.contains(e.target)&&!btn.contains(e.target)) dd.classList.remove('open');
+});
+
+// ═══════════════════════════════════════════════════════
+// POLLING (refresh messages every 10s)
+// ═══════════════════════════════════════════════════════
+function startPolling() {
+  if (pollingInterval) clearInterval(pollingInterval);
+  pollingInterval = setInterval(async ()=>{
+    if (!token||!currentUser) return;
+    // Poll for new messages in active convo
+    if (currentConvoId && document.getElementById('panel-messages').classList.contains('active')) {
+      try {
+        const data = await api('GET',`/api/conversations/${currentConvoId}/messages?per_page=100`);
+        renderMessages(data.messages||[]);
+      } catch(e){}
+    }
+    // Poll notifications
+    try {
+      const data = await api('GET','/api/notifications');
+      document.getElementById('notif-dot').style.display = data.unread>0?'':'none';
+    } catch(e){}
+  }, 10000);
+}
+
+// ═══════════════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{ if(e.target===m) m.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════
+let toastT;
+function showToast(msg, type='ok') {
+  const el = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  el.classList.toggle('err', type==='err');
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(()=>el.classList.remove('show'), 3600);
+}
+
+// Keyboard shortcut: Esc closes modals
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open')); });
+
+// ═══════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded', ()=>{
+  if (token) {
+    checkAuth();
+  } else {
+    showPage('landing');
+  }
+});
+</script>
+</body>
+</html>
